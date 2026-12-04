@@ -87,5 +87,5 @@ daytime: $(TARGET)
 
 # クリーンアップ (オブジェクトファイルとバイナリ削除)
 clean:
-	find $(OBJDIR) -type f -name '*.o' -delete
-	rm -rf $(BINDIR)/run
+	rm -rf $(OBJDIR)
+	rm -rf $(BINDIR)
