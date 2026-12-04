@@ -1,7 +1,10 @@
 #include "utils.hpp"
 
 #include <iostream>
+#include <system_error>
+#include <filesystem>
 #include <fstream>
+
 
 namespace Utils {
 
@@ -23,6 +26,7 @@ std::vector<std::string> Split(const std::string &s, char delim)
         elems.push_back(item);
     return elems;
 }
+
 
 void FileCopy(const std::string filename_in, const std::string filename_out)
 {
@@ -49,6 +53,23 @@ void FileCopy(const std::string filename_in, const std::string filename_out)
     return;
 }
 
+
+bool CreateDirectory(const std::string& dir_path)
+{
+    std::error_code ec;
+
+    if (std::filesystem::exists(dir_path, ec)) {
+        return !ec && std::filesystem::is_directory(dir_path);
+    }
+
+    if (ec) {
+        return false;
+    }
+
+    return std::filesystem::create_directories(dir_path, ec) && !ec;
+}
+
+
 bool ConvertStrToBool(std::string strbool)
 {
     if (strbool == "true" || strbool == "True" || strbool == "TRUE") {
@@ -62,12 +83,14 @@ bool ConvertStrToBool(std::string strbool)
     }
 }
 
+
 // class InputConfigure
 
 InputConfigure::InputConfigure()
 {
 
 }
+
 
 InputConfigure::InputConfigure(std::string file_name)
 {
@@ -93,20 +116,24 @@ InputConfigure::InputConfigure(std::string file_name)
     file.close(); 
 }
 
+
 InputConfigure::~InputConfigure()
 {
 
 }
+
 
 bool InputConfigure::Contains(const std::string &key)
 {
     return dict.find(key) != dict.end();
 }
 
+
 void InputConfigure::Insert(std::string key, std::string item)
 {
     dict[key] = item;
 }
+
 
 void InputConfigure::ReadFile(std::string file_name)
 {
@@ -138,6 +165,7 @@ size_t InputConfigure::Size()
 {
     return dict.size();
 }
+
 
 std::string InputConfigure::Get(std::string key)
 {
