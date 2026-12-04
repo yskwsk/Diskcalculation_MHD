@@ -11,6 +11,7 @@
 #include <iomanip>
 #include <stdio.h>
 #include <sstream>
+#include <stdexcept>
 
 // (shared constants sqrt2/sqrt1_2/.../coe_vbr moved to dust_disk.hpp so
 // dust_growth.cpp can use them too)
@@ -206,8 +207,14 @@ void DustDisk::InputParameter(Utils::InputConfigure &input)
 
     // make directory and copy input file
     String filename;
-    mkdir(outdir_.c_str(), 0777);
-    mkdir(outdir_mag.c_str(),0777);
+
+    if (!Utils::CreateDirectory(outdir_)) {
+        throw std::runtime_error("Failed to create output directory: " + outdir_);
+    }
+    if (!Utils::CreateDirectory(outdir_mag)) {
+        throw std::runtime_error("Failed to create output directory: " + outdir_mag);
+    }
+
 
     filename = input.GetInputFileName();
 

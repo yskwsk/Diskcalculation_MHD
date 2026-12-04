@@ -13,6 +13,8 @@ std::vector<std::string> Split(const std::string &s, char delim);
 
 void FileCopy(const std::string filename_in, const std::string filename_out);
 
+bool CreateDirectory(const std::string& dir_path);
+
 bool ConvertStrToBool(std::string strbool);
 
 // template <class T>
